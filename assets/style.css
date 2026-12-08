@@ -247,3 +247,10 @@ header.site .tag-prov{margin-left:-6px}
 .pcard .pdesc{text-wrap:pretty;hyphens:manual}
 .pcard .pill{right:16px}.pcard .pill .badge{max-width:100%;white-space:normal;line-height:1.35}
 .nw{white-space:nowrap}
+/* AURORA 08/12: cards da aba Produtos com descrição e "Ver produto" alinhados.
+   Mesma altura por linha; a caixa branca ocupa o espaço restante; a linha
+   "Ver produto · Ficha · FDS" vai sempre para o pé do card. Sem cortar texto. */
+.pgrid.cat .pcard.v2{display:flex;flex-direction:column;height:100%}
+.pgrid.cat .pcard.v2 .glass{flex:1 1 auto;display:flex;flex-direction:column}
+.pgrid.cat .pcard.v2 .glass .pdesc{flex:1 1 auto;margin-bottom:12px}
+.pgrid.cat .pcard.v2 .glass .row{margin-top:auto}
