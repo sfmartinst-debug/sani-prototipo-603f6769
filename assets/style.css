@@ -240,3 +240,10 @@ header.site .tag-prov{margin-left:-6px}
 /* Card de catálogo sem foto de embalagem: mantém o espaço da foto, sem imagem. */
 .pcard.v2 .pshot.no-photo{width:100%}
 .pcard.v2 .pshot.no-photo::before{content:"";display:block;width:100%;max-width:525px;margin:0 auto;aspect-ratio:525/375}
+/* Catálogo: mais largura útil para a descrição dos cards (pedido do senhor Thaynan, 08/12) */
+.layout-catalog{grid-template-columns:240px 1fr;gap:28px}
+.pgrid.cat{gap:20px}
+.pgrid.cat .pcard.v2 .glass{margin:8px;padding:16px 16px 14px}
+.pcard .pdesc{text-wrap:pretty;hyphens:manual}
+.pcard .pill{right:16px}.pcard .pill .badge{max-width:100%;white-space:normal;line-height:1.35}
+.nw{white-space:nowrap}
