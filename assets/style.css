@@ -254,3 +254,6 @@ header.site .tag-prov{margin-left:-6px}
 .pgrid.cat .pcard.v2 .glass{flex:1 1 auto;display:flex;flex-direction:column}
 .pgrid.cat .pcard.v2 .glass .pdesc{flex:1 1 auto;margin-bottom:12px}
 .pgrid.cat .pcard.v2 .glass .row{margin-top:auto}
+
+/* Card do Udder San no catálogo: arte quadrada com fundo branco, sem sombra (09/12) */
+.pcard.v2 .pshot img.art-card{background:#fff;filter:none;border-radius:12px}
