@@ -59,7 +59,7 @@ body.p-udder .buybox h1 .accent{color:var(--c-prod)}
 .ug-slide.ug-art{padding:0;background:#fff}
 .ug-slide.ug-art img{filter:none;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
 /* Pôster do vídeo como botão (o .mp4 só carrega ao clicar) — mesmo visual do espaço reservado anterior */
-button.ug-vph{position:absolute;inset:0;z-index:2;border:0;font:inherit;cursor:pointer;background:radial-gradient(circle at 50% 45%,#3a0f27,#01150c 70%) url("img/udder-san-video-poster.webp") center/contain no-repeat}
+button.ug-vph{position:absolute;inset:0;z-index:2;border:0;font:inherit;cursor:pointer;background:url("img/udder-san-video-poster.webp") center/contain no-repeat, radial-gradient(circle at 50% 45%,rgba(58,15,39,.35),rgba(1,21,12,.55) 70%);background-color:#01150c}
 button.ug-vph:focus-visible{outline:3px solid #ffbf00;outline-offset:-4px}
 button.ug-vph strong,button.ug-vph small{background:rgba(1,21,12,.72);padding:2px 10px;border-radius:8px}
 .ug-slide.is-video{position:relative}
