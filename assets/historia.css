@@ -6,8 +6,8 @@
 .hist-fig img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);box-shadow:0 30px 60px -30px rgba(1,21,12,.45)}
 .hist-fig figcaption{font-size:13px;color:var(--c-text-muted);margin-top:10px;line-height:1.45}
 .timeline-hist{list-style:none;margin:0;padding:0;position:relative;max-width:980px}
-.timeline-hist::before{content:"";position:absolute;left:150px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--c-green),var(--c-lime));transform-origin:top;border-radius:2px}
-.tl-item{display:grid;grid-template-columns:150px 1fr;gap:0;position:relative;padding:0 0 44px}
+.timeline-hist::before{content:"";position:absolute;left:132px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--c-green),var(--c-lime));transform-origin:top;border-radius:2px}
+.tl-item{display:grid;grid-template-columns:132px 1fr;gap:0;position:relative;padding:0 0 44px}
 .tl-item:last-child{padding-bottom:0}
 .tl-year{margin:0;padding-right:28px;text-align:right;font-weight:700;font-size:1.5rem;letter-spacing:-.02em;color:var(--c-green-text);line-height:1.2}
 .tl-body{position:relative;padding-left:36px}
@@ -26,3 +26,8 @@
  .tl-body::before{left:-32px;top:-26px}
  .hist-gallery{grid-template-columns:1fr;gap:24px}
 }
+/* Imagens sempre visíveis: sem reveal/fade nas fotos; fundo sólido no contêiner enquanto a imagem baixa (11/12) */
+.hist-fig img{background:#e6ece4;aspect-ratio:1600/1067}
+.hist-fig.reveal{opacity:1!important;transform:none!important;transition:none!important}
+@media (max-width:375px){.hist-fig figcaption,.hist-gallery-note{font-size:13px}}
+.hist-gallery-note{margin:18px 0 0;font-size:13px;color:var(--c-text-muted);line-height:1.45}
