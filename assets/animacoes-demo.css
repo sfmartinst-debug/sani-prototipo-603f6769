@@ -1,7 +1,7 @@
 /* Demo de animações GSAP v3 — só para a página animacoes-demo.html (não altera o resto do site). */
 /* Sem JS ou com movimento reduzido, nada fica escondido: a classe gs-init só é posta pelo script do <head>. */
-/* O topo (.hero) e os cards (que contêm imagens) NÃO são escondidos: aparecem desde o primeiro quadro. */
-.gs-init [data-fxsec]>*,.gs-init [data-fxcta],.gs-init .fx-intro .container>*,.gs-init .fx-stats,.gs-init footer.site .big-word{opacity:0}
+/* O topo (.hero), os cards (que contêm imagens) e todos os títulos NÃO são escondidos: aparecem desde o primeiro quadro. */
+.gs-init [data-fxsec]>*:not(:has(h2)):not(h2),.gs-init .fx-intro .container>*:not(h2),.gs-init .fx-stats,.gs-init footer.site .big-word{opacity:0}
 .fx-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(20,35,27,.07);color:#4a5a51;border:1px dashed rgba(20,35,27,.25);margin:0 0 14px}
 .hero .fx-tag,section.dark .fx-tag{background:rgba(255,255,255,.08);color:#cfdcd4;border-color:rgba(233,239,236,.3)}
 .fx-tag+.fx-tag{margin-left:6px}
@@ -16,8 +16,6 @@
 .fx-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#2f8a32,#8cc63f);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
 header.site .logo{display:inline-block;transform-origin:left center}
 /* Palavras divididas do título: máscara overflow hidden; a palavra sobe de yPercent 100 a 0 */
-.fx-wm,.fx-demo [class*="-mask"]{display:inline-block;overflow:clip;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
-.fx-w{display:inline-block}
 /* Imagens: fundo sólido no contêiner (cor média da imagem nos cards, via style) para nada "piscar" */
 .fx-demo .hero-shot{background-color:#f4f8f1}
 .fx-demo .pcard.v2 .pshot{background-color:#eef3ea}
@@ -37,9 +35,9 @@ header.site .logo{display:inline-block;transform-origin:left center}
 .fx-ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.75);pointer-events:none;z-index:0}
 .fx-demo .btn.fx-magnet>*{position:relative;z-index:1}
 @media (prefers-reduced-motion:reduce){.fx-progress{display:none}}
-/* Correção da revisão de design: o split por palavras quebrava o gradiente do <em> ("cada" sumia) */
-.hero h1 em .fx-w{background:linear-gradient(90deg,#8cc63f,#c8e89a);-webkit-background-clip:text;background-clip:text;color:transparent}
 /* Sem rolagem lateral por blocos que ainda vão entrar */
 .fx-demo main{overflow-x:clip}
 /* Onda do clique na cor do texto do botão, visível também nos botões claros */
 .fx-ripple{background:currentColor;opacity:.25}
+/* CTAs do topo em coluna no celular (revisão de design v3) */
+@media (max-width:480px){.hero .ctas{flex-direction:column}.hero .ctas .btn{flex:none;width:100%}}

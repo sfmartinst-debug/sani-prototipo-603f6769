@@ -35,7 +35,6 @@
   function start() {
     if (!window.gsap || !window.ScrollTrigger) { show(); return; }
     gsap.registerPlugin(ScrollTrigger);
-    if (window.SplitText) gsap.registerPlugin(SplitText);
     var mm = gsap.matchMedia();
 
     mm.add({
@@ -48,47 +47,17 @@
 
       var $ = function (s, c) { return (c || document).querySelector(s); };
       var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
-      var splits = [], cleanups = [];
-
-      // Divide um título em palavras dentro de máscaras overflow:hidden (SplitText local; sem ele, divisão manual).
-      function splitWords(el) {
-        if (!el) return [];
-        if (window.SplitText) {
-          var sp = SplitText.create(el, { type: 'words', wordsClass: 'fx-w', mask: 'words', aria: 'auto' });
-          splits.push(sp);
-          return sp.words;
-        }
-        var out = [];
-        (function walk(node) {
-          [].slice.call(node.childNodes).forEach(function (ch) {
-            if (ch.nodeType === 3) {
-              var frag = document.createDocumentFragment();
-              ch.textContent.split(/(\s+)/).forEach(function (p) {
-                if (!p) return;
-                if (/^\s+$/.test(p)) frag.appendChild(document.createTextNode(p));
-                else {
-                  var m = document.createElement('span'); m.className = 'fx-wm';
-                  var s = document.createElement('span'); s.className = 'fx-w'; s.textContent = p;
-                  m.appendChild(s); frag.appendChild(m); out.push(s);
-                }
-              });
-              node.replaceChild(frag, ch);
-            } else if (ch.nodeType === 1) walk(ch);
-          });
-        })(el);
-        return out;
-      }
+      var cleanups = [];
 
       // ---------- 1) Entrada do topo. O hero NÃO fica escondido pelo gs-init: o texto aparece no primeiro quadro
       // e só desliza um y leve (sem partir de opacidade 0). A imagem do topo não é animada na entrada.
       var heroH = $$('.hero [data-fx="h"]');
       var h1 = $('.hero h1[data-fx="h"]');
-      var words = splitWords(h1);
       var others = heroH.filter(function (el) { return el !== h1; });
       var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
       if (others[0]) tl.fromTo(others[0], { y: 12 }, Object.assign({ y: 0, duration: 0.6 }, wc(others[0])), 0);
-      if (words.length) tl.fromTo(words, { yPercent: 100 }, Object.assign({ yPercent: 0, duration: 0.7, stagger: 0.05 }, wc(words)), 0.05);
-      else if (h1) tl.fromTo(h1, { y: 24 }, { y: 0, duration: 0.6 }, 0.05);
+      // Título do topo: só deslize leve, sem opacidade e sem máscara — nunca fica escondido.
+      if (h1) tl.fromTo(h1, { y: 16 }, Object.assign({ y: 0, duration: 0.5, ease: 'expo.out' }, wc(h1)), 0.05);
       tl.fromTo(others.slice(1), { y: 24 }, Object.assign({ y: 0, duration: 0.6, stagger: 0.05 }, wc(others.slice(1))), 0.2);
       var trust = $$('.trust li');
       if (trust.length) tl.fromTo(trust, { y: 12 }, { y: 0, duration: 0.5, stagger: 0.05 }, 0.35);
@@ -105,19 +74,29 @@
         ScrollTrigger.create({ trigger: document.body, start: 'top -60', end: 'max', onEnter: function () { shrink.play(); }, onLeaveBack: function () { shrink.reverse(); } });
       }
 
-      // ---------- 4) Títulos de seção: sobem 24 px alternando esquerda/direita; título por palavra em máscara; expo.out; once.
+      // ---------- 4) Títulos de seção: deslize leve (y 16 a 0, 0,5 s, expo.out) sem opacidade e sem máscara; once.
+      // Os demais blocos da seção continuam com a revelação (y 24 + opacidade).
       $$('[data-fxsec]').forEach(function (s, idx) {
         var dir = idx % 2 === 0 ? -1 : 1;
         var kids = [].slice.call(s.children);
         var st = gsap.timeline({ scrollTrigger: { trigger: s, start: 'top 85%', once: true } });
-        st.fromTo(kids, { y: 24, opacity: 0 }, Object.assign({ x: 0, y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, wc(kids)), 0);
-        var w2 = splitWords(s.querySelector('h2'));
+        var h2s = [].slice.call(s.querySelectorAll('h2'));
+        var rest = kids.filter(function (k) { return !k.querySelector('h2') && k.tagName !== 'H2'; });
+        // blocos que contêm o título: só deslize, sem opacidade
+        kids.filter(function (k) { return rest.indexOf(k) < 0; }).forEach(function (k) {
+          st.fromTo(k, { y: 16 }, Object.assign({ y: 0, duration: 0.5, ease: 'expo.out' }, wc(k)), 0);
+        });
+        if (rest.length) st.fromTo(rest, { y: 24, opacity: 0 }, Object.assign({ y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.06 }, wc(rest)), 0.05);
         var desc = s.querySelector('.d');
         if (desc && wide) st.fromTo(desc, { x: dir * 32 }, { x: 0, duration: 0.6, ease: 'expo.out' }, 0);
-        if (w2.length) st.fromTo(w2, { yPercent: 100 }, Object.assign({ yPercent: 0, duration: 0.6, ease: 'expo.out', stagger: 0.05 }, wc(w2)), 0.08);
       });
       var intro = $('.fx-intro .container');
-      if (intro) gsap.fromTo(intro.children, { x: wide ? 24 : 0, y: 24, opacity: 0 }, Object.assign({ x: 0, y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: intro, start: 'top 88%', once: true } }, wc(intro.children)));
+      if (intro) {
+        var ih = intro.querySelector('h2');
+        if (ih) gsap.fromTo(ih, { y: 16 }, Object.assign({ y: 0, duration: 0.5, ease: 'expo.out', scrollTrigger: { trigger: intro, start: 'top 88%', once: true } }, wc(ih)));
+        var ir = [].slice.call(intro.children).filter(function (k) { return k !== ih; });
+        gsap.fromTo(ir, { x: wide ? 24 : 0, y: 24, opacity: 0 }, Object.assign({ x: 0, y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05, scrollTrigger: { trigger: intro, start: 'top 88%', once: true } }, wc(ir)));
+      }
 
       // Contador até 15 (com leve escala ao chegar).
       $$('[data-fxcount]').forEach(function (el) {
@@ -134,15 +113,15 @@
       var cta = $('[data-fxcta]');
       if (cta) {
         var cb = gsap.timeline({ scrollTrigger: { trigger: cta, start: 'top 88%', once: true } });
-        cb.fromTo(cta, { y: 32, scale: 0.98, opacity: 0 }, Object.assign({ y: 0, scale: 1, opacity: 1, duration: 0.7, ease: 'expo.out' }, wc(cta)), 0)
-          .fromTo(cta.querySelectorAll('.eyebrow,h2,p,.ctas'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05 }, 0.1);
+        cb.fromTo(cta, { y: 32, scale: 0.98 }, Object.assign({ y: 0, scale: 1, duration: 0.7, ease: 'expo.out' }, wc(cta)), 0)
+          .fromTo(cta.querySelectorAll('.eyebrow,p,.ctas'), { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'expo.out', stagger: 0.05 }, 0.1);
       }
 
       // ---------- 5) Cards do catálogo em leque: y 24, rotação alternada 2° a 0°, intervalo 0,05 s.
       // O card inteiro (com a imagem) nunca parte de opacidade 0: só transform. A animação de cada lote só começa
       // depois de Promise.all(img.decode()); se alguma imagem do lote ainda não estiver pronta em 150 ms, o lote aparece parado.
       var cards = $$('[data-fx="card"]');
-      cards.forEach(function (c, k) { gsap.set(c, { y: 24, rotation: (k % 2 ? 1 : -1) * (wide ? 2 : 1.2), transformOrigin: '50% 100%' }); });
+      cards.forEach(function (c, k) { gsap.set(c, { y: 24, rotation: (k % 2 ? 1 : -1) * (wide ? 2 : 0), transformOrigin: '50% 100%' }); });
       ScrollTrigger.batch(cards, {
         start: 'top 92%', once: true, interval: 0.1,
         onEnter: function (b) {
@@ -166,7 +145,7 @@
 
       // tudo montado: libera a regra de ocultação do CSS (os estados iniciais já estão inline)
       show();
-      return function () { splits.forEach(function (s) { s.revert(); }); cleanups.forEach(function (f) { f(); }); show(); };
+      return function () { cleanups.forEach(function (f) { f(); }); show(); };
     });
 
     // ---------- 2) Paralaxe só nas formas decorativas (nunca em imagens), só em telas largas, scrub: 1.
@@ -230,7 +209,7 @@
           rp.style.width = rp.style.height = d + 'px';
           rp.style.left = (e.clientX - r.left - d / 2) + 'px'; rp.style.top = (e.clientY - r.top - d / 2) + 'px';
           b.appendChild(rp);
-          gsap.fromTo(rp, { scale: 0, opacity: 0.45 }, { scale: 1, opacity: 0, duration: 0.7, ease: 'power2.out', onComplete: function () { rp.remove(); } });
+          gsap.fromTo(rp, { scale: 0, opacity: 0.25 }, { scale: 1, opacity: 0, duration: 0.7, ease: 'power2.out', onComplete: function () { rp.remove(); } });
         };
         b.addEventListener('pointermove', move); b.addEventListener('pointerleave', leave); b.addEventListener('pointerdown', down);
         offs.push(function () { b.classList.remove('fx-magnet'); b.removeEventListener('pointermove', move); b.removeEventListener('pointerleave', leave); b.removeEventListener('pointerdown', down); });
