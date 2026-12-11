@@ -88,7 +88,7 @@ a.card{text-decoration:none;color:inherit;display:block}a.card:hover{transform:t
 .step[aria-selected=true]{background:rgba(140,198,63,.1);border-color:var(--c-lime)}.step[aria-selected=true] .n{background:var(--c-lime);color:var(--c-bg-deep)}
 .step:hover{border-color:rgba(140,198,63,.6)}
 .panel{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);border-radius:24px;padding:36px;min-height:380px}
-.panel[hidden]{display:none}.panel.in{animation:fadeup .5s cubic-bezier(.2,.8,.2,1)}
+.panel[hidden]{display:none}.panel.in{animation:panel-slide .5s cubic-bezier(.2,.8,.2,1)}@keyframes panel-slide{from{transform:translateY(14px)}to{transform:none}} /* sem fade: os painéis contêm miniaturas (AEGIS, 11/12) */
 .panel h3{font-size:1.8rem;color:#fff}.panel p{color:#c9d6ce}
 .mini{display:flex;gap:12px;align-items:center;padding:12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#fff;text-decoration:none;min-height:56px;transition:.25s}
 .mini:hover{border-color:var(--c-lime);background:rgba(140,198,63,.08)}.mini .th{width:44px;height:44px;border-radius:10px;background:#0d3322;flex:none;display:grid;place-items:center;font-size:10px;color:#b9c7bf}

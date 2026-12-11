@@ -42,8 +42,8 @@
       var hero = $('.hero');
       if (hero) {
         var copy = $('.copy', hero) || hero;
-        // AURORA: nas páginas de produto o h1 fica fora de .hero; usa o h1 do conteúdo, com o mesmo deslize e sem opacidade.
-        var h1 = $('h1', hero) || $('main h1');
+        // Só o h1 dentro de .hero recebe o deslize; nas páginas de produto o h1 fica parado (evita o pulo antes do GSAP, AEGIS).
+        var h1 = $('h1', hero);
         var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
         var before = [], after = [];
         $$(':scope > *', copy).forEach(function (el) {
