@@ -259,4 +259,4 @@ header.site .tag-prov{margin-left:-6px}
 .pcard.v2 .pshot img.art-card{background:#fff;filter:none;border-radius:12px}
 @media (max-width:1240px){nav.main a{white-space:normal;overflow-wrap:anywhere}} /* menu tela cheia: evita rolagem lateral de 4px em 320px (MERIDIAN, 11/12) */
 /* Rodapé a 320 px: a linha do endereço (315 px) alargava as colunas e o e-mail não quebrava (AEGIS, udder-san 320 = 336). Só abaixo de 360 px; desktop e ≥360 px inalterados. (MERIDIAN, 11/12) */
-@media (max-width:359px){footer.site .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr)}footer.site .cols a{overflow-wrap:anywhere}}
+@media (max-width:359px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
