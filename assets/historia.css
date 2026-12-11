@@ -1,0 +1,28 @@
+/* História — linha do tempo (MERIDIAN, 11/12/2026). Visível sem JS; o GSAP só anima quando não há preferência por menos movimento. */
+.hist-grid{display:grid;grid-template-columns:6fr 6fr;gap:56px;align-items:center}
+.hist-text p{color:#33443a;max-width:560px}
+.hist-note{font-size:var(--fs-sm);color:var(--c-text-muted)!important;border-left:3px solid var(--c-lime);padding-left:14px}
+.hist-fig{margin:0}
+.hist-fig img{display:block;width:100%;height:auto;border-radius:var(--radius-lg);box-shadow:0 30px 60px -30px rgba(1,21,12,.45)}
+.hist-fig figcaption{font-size:13px;color:var(--c-text-muted);margin-top:10px;line-height:1.45}
+.timeline-hist{list-style:none;margin:0;padding:0;position:relative;max-width:980px}
+.timeline-hist::before{content:"";position:absolute;left:150px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--c-green),var(--c-lime));transform-origin:top;border-radius:2px}
+.tl-item{display:grid;grid-template-columns:150px 1fr;gap:0;position:relative;padding:0 0 44px}
+.tl-item:last-child{padding-bottom:0}
+.tl-year{margin:0;padding-right:28px;text-align:right;font-weight:700;font-size:1.5rem;letter-spacing:-.02em;color:var(--c-green-text);line-height:1.2}
+.tl-body{position:relative;padding-left:36px}
+.tl-body::before{content:"";position:absolute;left:-7px;top:8px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--c-green)}
+.tl-body h3{font-size:1.25rem;margin:0 0 6px}
+.tl-body p{margin:0 0 8px;color:#33443a;max-width:640px}
+.tl-src{font-size:12.5px;color:var(--c-text-muted)!important;overflow-wrap:anywhere}
+.tl-src a{color:var(--c-green-text)}
+.hist-gallery{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:980px){.hist-grid{grid-template-columns:1fr;gap:36px}}
+@media (max-width:600px){
+ .timeline-hist::before{left:7px}
+ .tl-item{grid-template-columns:1fr;padding:0 0 36px 32px}
+ .tl-year{text-align:left;padding:0 0 4px;font-size:1.25rem}
+ .tl-body{padding-left:0}
+ .tl-body::before{left:-32px;top:-26px}
+ .hist-gallery{grid-template-columns:1fr;gap:24px}
+}

@@ -257,3 +257,4 @@ header.site .tag-prov{margin-left:-6px}
 
 /* Card do Udder San no catálogo: arte quadrada com fundo branco, sem sombra (09/12) */
 .pcard.v2 .pshot img.art-card{background:#fff;filter:none;border-radius:12px}
+@media (max-width:1240px){nav.main a{white-space:normal;overflow-wrap:anywhere}} /* menu tela cheia: evita rolagem lateral de 4px em 320px (MERIDIAN, 11/12) */
