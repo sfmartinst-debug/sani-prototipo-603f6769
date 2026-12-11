@@ -8,11 +8,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   function show() { root.classList.remove('gs-init'); }
 
-  // FORGE: o contador tem aria-label "15 produtos"; o número que muda fica oculto para o leitor de tela.
-  [].slice.call(document.querySelectorAll('[data-fxcount]')).forEach(function (el) {
-    if (!el.getAttribute('aria-label')) el.setAttribute('aria-label', el.getAttribute('data-count') + ' produtos');
-    if (!el.querySelector('[data-fxnum]')) { var n = document.createElement('span'); n.setAttribute('aria-hidden', 'true'); n.setAttribute('data-fxnum', ''); n.textContent = el.textContent; el.textContent = ''; el.appendChild(n); }
-  });
+  // Contador: o HTML traz o texto visualmente oculto "15 produtos" (lido pelo leitor de tela) e o número animado com aria-hidden.
 
   // A imagem já foi decodificada? Só então um transform sutil pode ser aplicado; senão ela aparece parada.
   function decoded(img) { return !!(img && img.complete && img.naturalWidth > 0); }
