@@ -265,3 +265,6 @@ header.site .tag-prov{margin-left:-6px}
 .product>*{min-width:0;max-width:100%}
 .product .gallery,.product .pshot.main,.product .thumbs,.product .buybox{min-width:0;max-width:100%;box-sizing:border-box}
 .product .thumbs>*{min-width:0}.product .thumbs .img-ph{min-width:0;padding:6px 2px}.product .thumbs .img-ph span{max-width:100%;padding:4px 6px;overflow-wrap:anywhere}
+
+/* Barra fixa do celular: espaço inferior = altura da barra (10 px de folga + 66 px) + área segura do aparelho, para nada ficar escondido (AEGIS, 11/12) */
+@media (max-width:980px){body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}.mbar{bottom:calc(10px + env(safe-area-inset-bottom,0px))}}

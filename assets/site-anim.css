@@ -1,0 +1,30 @@
+/* Animações do site principal (Sani Química protótipo) — páginas com <body class="sa …">. Reaproveita a demo v4.
+   Regras: imagens nunca escondidas; topo e cards com imagem fora de qualquer ocultação inicial;
+   sem JS, sem GSAP ou com movimento reduzido, tudo fica visível e parado. */
+/* O .reveal antigo escondia blocos (inclusive com imagem) até o IntersectionObserver. Nas páginas animadas ele fica visível;
+   o site-anim.js assume os blocos de texto abaixo da dobra. Especificidade maior que .reveal e .no-js .reveal. */
+html body.sa .reveal,html.no-js body.sa .reveal{opacity:1;transform:none;transition:none}
+/* Ocultação inicial (gs-init, posta no <head> com saída de segurança) só para blocos de texto marcados pelo próprio script.
+   Nunca alcança o topo (.hero) nem cards com imagem. */
+html.gs-init body.sa .sa-pre{opacity:0}
+/* Cabeçalho: logo compacto e barra de progresso (só transform) */
+.sa-progress{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#2f8a32,#8cc63f);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+body.sa header.site .logo{display:inline-block;transform-origin:left center}
+/* Imagens: fundo sólido no contêiner para nada "piscar" */
+body.sa .hero-shot{background-color:#f4f8f1}
+body.sa .pcard.v2 .pshot{background-color:#eef3ea}
+/* Hover de cards pelo GSAP: o CSS original só cuida da sombra; o contorno de foco do teclado continua o do site */
+body.sa .pcard,body.sa .pcard.v2 .pshot img{transition:box-shadow .45s}
+body.sa .pcard:hover,body.sa .pcard.v2:hover .pshot img{transform:none}
+/* Brilho diagonal no hover do card (criado pelo script; só com mouse) */
+.sa-shine{position:absolute;top:-20%;bottom:-20%;left:0;width:60%;z-index:4;pointer-events:none;opacity:0;transform:translateX(-160%) skewX(-18deg);background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0))}
+/* Botões magnéticos: o GSAP cuida do transform */
+body.sa .btn.sa-magnet{transition:background .2s,box-shadow .25s;position:relative;overflow:hidden}
+body.sa .btn.sa-magnet:hover{transform:none}
+.sa-ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.25;pointer-events:none;z-index:0}
+body.sa .btn.sa-magnet>*{position:relative;z-index:1}
+/* Sem rolagem lateral por blocos que ainda vão entrar */
+body.sa main{overflow-x:clip}
+/* CTAs do topo em coluna no celular */
+@media (max-width:480px){.hero .ctas{flex-direction:column}.hero .ctas .btn{flex:none;width:100%}}
+@media (prefers-reduced-motion:reduce){.sa-progress{display:none}}
