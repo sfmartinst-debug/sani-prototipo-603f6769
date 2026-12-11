@@ -260,3 +260,8 @@ header.site .tag-prov{margin-left:-6px}
 @media (max-width:1240px){nav.main a{white-space:normal;overflow-wrap:anywhere}} /* menu tela cheia: evita rolagem lateral de 4px em 320px (MERIDIAN, 11/12) */
 /* Rodapé a 320 px: a linha do endereço (315 px) alargava as colunas e o e-mail não quebrava (AEGIS, udder-san 320 = 336). Só abaixo de 360 px; desktop e ≥360 px inalterados. (MERIDIAN, 11/12) */
 @media (max-width:359px){footer.site .cols{grid-template-columns:minmax(0,1fr)}}
+
+/* produto.html a 320 px: a coluna do grid não pode crescer além do contêiner (AEGIS) */
+.product>*{min-width:0;max-width:100%}
+.product .gallery,.product .pshot.main,.product .thumbs,.product .buybox{min-width:0;max-width:100%;box-sizing:border-box}
+.product .thumbs>*{min-width:0}.product .thumbs .img-ph{min-width:0;padding:6px 2px}.product .thumbs .img-ph span{max-width:100%;padding:4px 6px;overflow-wrap:anywhere}
