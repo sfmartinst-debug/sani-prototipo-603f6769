@@ -1,0 +1,22 @@
+/* Demo de animações GSAP — só para a página animacoes-demo.html (não altera o resto do site). */
+/* Sem JS ou com movimento reduzido, nada fica escondido: a classe gs-init só é posta pelo script do <head>. */
+.gs-init [data-fx],.gs-init [data-fxsec]>*,.gs-init [data-fxcta]{opacity:0}
+.fx-tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(20,35,27,.07);color:#4a5a51;border:1px dashed rgba(20,35,27,.25);margin:0 0 14px}
+.hero .fx-tag,section.dark .fx-tag{background:rgba(255,255,255,.08);color:#cfdcd4;border-color:rgba(233,239,236,.3)}
+.fx-tag+.fx-tag{margin-left:6px}
+.fx-intro{padding:40px 0 8px}
+.fx-intro h2{font-size:clamp(1.5rem,2.4vw,2rem)}
+.fx-intro ol{margin:14px 0 0;padding-left:20px;color:var(--c-text-muted);font-size:15px}
+.fx-intro li{margin:4px 0}
+.fx-stats{display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;margin:0 0 40px;padding:20px 24px;border:1px solid var(--c-border);border-radius:var(--radius-lg);background:var(--c-surface)}
+.fx-stats strong{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1;letter-spacing:-.04em;color:var(--c-green-text);font-variant-numeric:tabular-nums}
+.fx-stats span{color:var(--c-text-muted);font-size:15px}
+.fx-progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#2f8a32,#8cc63f);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+header.site .logo{display:inline-block;transform-origin:left center}
+/* Hover de cards pelo GSAP: o CSS original só cuida da sombra, para não somar duas transições */
+.fx-demo .pcard,.fx-demo .pcard.v2 .pshot img{transition:box-shadow .45s}
+.fx-demo .pcard:hover,.fx-demo .pcard.v2:hover .pshot img{transform:none}
+.fx-demo .ug-track{transition:none}
+.fx-gal{padding-top:40px}
+.fx-gal .ug{max-width:620px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){.fx-progress{display:none}}
