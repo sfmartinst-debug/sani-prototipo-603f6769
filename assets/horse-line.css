@@ -1,0 +1,42 @@
+/* Páginas da Horse Line (Sanicond e Sanipoo). Mesma estrutura do cmt-detecta.css, na cor verde da Sani (#23702a, AA sobre branco). Sem foto de embalagem. Seletor: body.p-horse. */
+
+/* 1. Cor do produto */
+body.p-horse{--c-prod:#23702a;--c-prod-soft:rgba(35,112,42,.5);--c-prod-ink:#23702a;--c-prod-band:#23702a}
+
+/* 2. Brilho suave nos quatro cantos — mesma geometria e animação do Latic San / X Dine */
+body.p-horse::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;
+ background:
+  radial-gradient(ellipse 42vw 38vh at 0 0,rgba(35,112,42,.22),rgba(35,112,42,.08) 45%,transparent 72%),
+  radial-gradient(ellipse 42vw 38vh at 100% 0,rgba(35,112,42,.22),rgba(35,112,42,.08) 45%,transparent 72%),
+  radial-gradient(ellipse 42vw 38vh at 0 100%,rgba(35,112,42,.20),rgba(35,112,42,.07) 45%,transparent 72%),
+  radial-gradient(ellipse 42vw 38vh at 100% 100%,rgba(35,112,42,.20),rgba(35,112,42,.07) 45%,transparent 72%);
+ animation:horseGlow 6s ease-in-out infinite alternate}
+@keyframes horseGlow{from{opacity:.75}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body.p-horse::after{animation:none}}
+
+/* 3. Selo e destaque do H1 — marrom #23702a, AA */
+body.p-horse .badge-horse{background:rgba(35,112,42,.14);color:var(--c-prod-ink);border:1px solid rgba(35,112,42,.35)}
+body.p-horse .buybox h1 .accent{color:var(--c-prod-ink)}
+
+/* 4. Galeria com uma foto só (sem vídeo, sem miniaturas) — não usada nesta página, mantida por paridade com x-dine.css */
+.ug{position:relative}
+.ug-stage{position:relative;border-radius:24px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#fff,#eef6ea 78%);border:1px solid rgba(35,112,42,.28);aspect-ratio:1/1;max-height:600px;width:100%}
+.ug-track{display:flex;height:100%}
+.ug-slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+.ug-slide img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(1,21,12,.2))}
+
+/* 5. Bloco técnico (dados do Boletim e da FDS) */
+.us-spec h3{margin:36px 0 14px;font-size:1.15rem}
+.us-spec h3:first-child{margin-top:0}
+.us-adv{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px}
+.us-adv li{position:relative;padding-left:22px;font-size:14.5px;line-height:1.45}
+.us-adv li::before{content:"→";position:absolute;left:0;color:var(--c-prod-ink);font-weight:700}
+.us-spec .us-copy{margin:0 0 12px;font-size:14.5px;line-height:1.55;max-width:72ch}
+.us-spec .notice{margin-top:4px}
+.us-spec .notice p{margin:0 0 8px}
+.us-spec .notice p:last-child{margin:0}
+.us-spec .notice ul{margin:8px 0 10px;padding-left:1.2em}
+@media (max-width:700px){.us-adv{grid-template-columns:1fr}}
+
+/* Página sem imagem de produto: o buybox ocupa a largura, sem coluna vazia. */
+body.p-horse .product.no-photo{grid-template-columns:1fr;max-width:860px}
