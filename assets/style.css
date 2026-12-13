@@ -286,3 +286,10 @@ footer.site .cols>div:nth-child(3) br{display:none}
 /* Rodapé abaixo de 480 px: colunas de links em 2 colunas, inclusive a 320 px (13/12/2026) */
 @media (max-width:480px){footer.site .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
 @media (max-width:480px){footer.site .cols a{overflow-wrap:break-word}}
+
+/* Cards da Horse Line sem foto: marcador discreto com o nome da linha, sem bloco vazio grande (auditoria AEGIS, 13/12/2026). */
+.pcard.v2 .pshot.no-photo.line-mark{padding:52px 18px 0;display:flex;justify-content:center}
+.pcard.v2 .pshot.no-photo.line-mark::before{display:none}
+.pcard.v2 .pshot.no-photo.line-mark span{display:inline-flex;align-items:center;justify-content:center;min-width:150px;height:64px;padding:0 22px;border:1px solid rgba(35,112,42,.35);border-radius:14px;color:#23702a;font-weight:600;font-size:15px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.55)}
+/* Faixa de chamada: "Fale com a Sani" sobre o verde escuro #003818 usa o verde-limão de texto (6,8:1). */
+section .cta-band .eyebrow{color:var(--c-lime-text)}
