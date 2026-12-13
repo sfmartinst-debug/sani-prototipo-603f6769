@@ -283,3 +283,6 @@ footer.site .cols>div:nth-child(3) br{display:none}
   footer.site .cols{gap:24px 20px}
   footer.site a{padding:4px 0}
 }
+/* Rodapé abaixo de 480 px: colunas de links em 2 colunas, inclusive a 320 px (13/12/2026) */
+@media (max-width:480px){footer.site .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}}
+@media (max-width:480px){footer.site .cols a{overflow-wrap:break-word}}
